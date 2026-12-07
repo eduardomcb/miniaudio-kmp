@@ -1,0 +1,7 @@
+package = io.github.eduardomcb.miniaudio.cinterop
+headers = kmp_miniaudio.h
+headerFilter = kmp_miniaudio.h
+linkerOpts = -framework CoreAudio -framework AudioToolbox -framework AVFoundation
+---
+#include "kmp_miniaudio.c"
+#include "miniaudio.c"
