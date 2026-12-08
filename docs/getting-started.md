@@ -27,8 +27,10 @@ kotlin {
 
 ### Android
 - Minimum SDK: **24** (Android 7.0+)
-- Target SDK: **34+**
+- Target SDK: **37**
+- The Android native artifact currently includes **arm64-v8a** and **x86_64**.
 - The library uses AAudio by default on modern devices, falling back to OpenSLES when AAudio is unavailable.
+- `AudioEngine.create()` requires the Android native library to be packaged in the consuming APK/AAB; the included Android Gradle setup handles this transitively.
 
 ### iOS
 - Minimum iOS Version: **13.0+**
