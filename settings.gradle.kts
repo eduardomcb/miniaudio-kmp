@@ -32,6 +32,7 @@ plugins {
 }
 
 include(":miniaudio")
+include(":miniaudioAndroidNative")
 include(":androidApp")
 include(":desktopApp")
 include(":shared")

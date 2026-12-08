@@ -17,9 +17,15 @@ if (ANDROID)
 
     target_link_libraries(miniaudio_android
         ${log-lib}
-        ${aaudio-lib}
-        ${opensles-lib}
     )
+
+    if (aaudio-lib)
+        target_link_libraries(miniaudio_android ${aaudio-lib})
+    endif()
+
+    if (opensles-lib)
+        target_link_libraries(miniaudio_android ${opensles-lib})
+    endif()
 
     target_include_directories(miniaudio_android PRIVATE
         ..

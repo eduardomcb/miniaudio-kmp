@@ -36,6 +36,11 @@ kotlin {
         compilerOptions {
             jvmTarget = JvmTarget.JVM_11
         }
+        withDeviceTestBuilder {
+            sourceSetTreeName = "test"
+        }.configure {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
     }
 
     listOf(
@@ -75,6 +80,17 @@ kotlin {
 
         val androidMain by getting {
             dependsOn(jvmCommon)
+            dependencies {
+                implementation(project(":miniaudioAndroidNative"))
+            }
+        }
+
+        val androidDeviceTest by getting {
+            dependencies {
+                implementation(libs.kotlin.test)
+                implementation(libs.androidx.testRunner)
+                implementation(libs.androidx.testExt.junit)
+            }
         }
 
         val jvmTest by getting {
