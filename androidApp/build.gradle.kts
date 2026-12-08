@@ -20,7 +20,7 @@ dependencies {
 }
 
 android {
-    namespace = "io.github.eduardomcb.miniaudio"
+    namespace = "io.github.eduardomcb.miniaudio.app"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
